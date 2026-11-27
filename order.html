@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Order | Bkuen Café</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="sheet.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="topnav">
+        <strong>Bkuen Café</strong>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="order.html" class="active">Order</a>
+        <a href="about.html">About</a>
+    </div>
+
+    <h1 class="order-title">Place an Order</h1>
+
+
+    <div class="order-form" id="step1">
+
+        <h2>Your Order</h2>
+
+        <p>
+            <label for="customer">Your name</label>
+            <input type="text" id="customer">
+        </p>
+
+        <p>
+            <label for="item">Choose a menu item</label>
+
+            <select id="item">
+                <option value="">Choose an item</option>
+                <option value="Saudi Coffee with Cardamom">Saudi Coffee with Cardamom - 12 SAR</option>
+                <option value="Spanish Latte">Spanish Latte - 18 SAR</option>
+                <option value="Cappuccino">Cappuccino - 16 SAR</option>
+                <option value="Hot Chocolate">Hot Chocolate - 17 SAR</option>
+                <option value="Iced Pistachio Latte">Iced Pistachio Latte - 22 SAR</option>
+                <option value="Hibiscus Iced Tea">Hibiscus Iced Tea - 14 SAR</option>
+                <option value="Iced Americano">Iced Americano - 15 SAR</option>
+                <option value="Iced Matcha Latte">Iced Matcha Latte - 21 SAR</option>
+                <option value="Warm Date Cake">Warm Date Cake - 19 SAR</option>
+                <option value="Chocolate Chunk Cookie">Chocolate Chunk Cookie - 10 SAR</option>
+                <option value="Pistachio Cheesecake">Pistachio Cheesecake - 24 SAR</option>
+                <option value="Chocolate Brownie">Chocolate Brownie - 14 SAR</option>
+            </select>
+        </p>
+
+        <p>
+            <label for="quantity">Quantity</label>
+            <input type="number" id="quantity" min="1" step="1" value="1">
+        </p>
+
+        <button type="button" onclick="addItem()">
+            Add to Order
+        </button>
+
+        <h2>Order List</h2>
+
+        <ul id="order-list"></ul>
+
+        <p>
+            Total: <span id="total">0</span> SAR
+        </p>
+
+        <p id="message"></p>
+
+        <button type="button" onclick="continueOrder()">
+            Continue to Delivery
+        </button>
+
+    </div>
+
+
+
+    <div class="order-form" id="step2" hidden>
+
+        <h2>Delivery Information</h2>
+
+        <p>
+            <label for="location">Enter your delivery location</label>
+            <input type="text" id="location"
+                   placeholder="Enter your address or location">
+        </p>
+
+        <p id="location-message"></p>
+
+        <button type="button" onclick="submitOrder()">
+            Submit Order
+        </button>
+
+    </div>
+
+
+
+    <div class="order-form" id="step3" hidden>
+
+        <h2>Thank You for Ordering!</h2>
+
+        <p id="confirmation"></p>
+
+        <p id="delivery-time"></p>
+
+        <p>Your order will arrive soon. Enjoy!</p>
+
+    </div>
+
+</body>
+</html>
